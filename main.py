@@ -246,12 +246,20 @@ print("=" * 50)
 print("              PREPTRACK REPORT")
 print("=" * 50)
 
+print("STUDENT PROFILE")
+print()
+
 print(f"Student Name           : {student_name}")
 print(f"Registration Number    : {registration_number}")
 print(f"Graduation Year        : {graduation_year}")
 print(f"Attendance             : {attendance}%")
+print(f"Project Completed      : {project_completed}")
+print(f"Profile Verified       : {profile_verified}")
 
 print()
+print("PRACTICE SUMMARY")
+print()
+print(f"Total Practice Days    : 7")
 print(f"Attempted Days         : {attempted_days}")
 print(f"Absent Days            : {absent_days}")
 print(f"Passed Days            : {passed_days}")
@@ -264,8 +272,15 @@ print(f"Needs Improvement Days : {improvement_days}")
 print(f"Critical Days          : {critical_days}")
 
 print()
+print("PERFORMANCE ANALYSIS")
+print()
+
 print(f"Total Score            : {total_score}")
 print(f"Average Score          : {average_score:.2f}")
+print(f"Highest Score          : {highest_score}")
+print(f"Highest Score Day      : {highest_score_day}")
+print(f"Lowest Score           : {lowest_score}")
+print(f"Lowest Score Day       : {lowest_score_day}")
 
 
 if not first_attempt_found:
@@ -294,6 +309,18 @@ if score < 40:
         first_critical_day = day
         first_critical_score = score
 
+print()
+print("CRITICAL SCORE INFORMATION")
+print()
+if critical_score_found:
+    print(f"Critical Score Found   : {critical_score_found}")
+    print(f"First Critical Day     : {first_critical_day}")
+    print(f"First Critical Score   : {first_critical_score}")
+else:
+    print("No critical scores recorded")
+
+print()
+print("FINAL DECISION")
 print()
 print(f"Final Status           : {final_status}")
 print(f"Primary Blocker        : {primary_blocker}")
