@@ -36,7 +36,7 @@ while True:
     project_input = input(
     "Has the student completed the required project? Enter yes or no: "
     )
-    if project_input.lower() in ["yes", "no"]:
+    if project_input.lower() == "yes" or project_input.lower() == "no":
         break
     else:
         print("Invalid input. Enter only yes or no.")
@@ -51,7 +51,7 @@ while True:
     profile_input = input(
     "Is the student profile verified? Enter yes or no: "
     )
-    if profile_input.lower() in ["yes", "no"]:
+    if profile_input.lower() == "yes" or profile_input.lower() == "no":
         break
     else:
         print("Invalid input. Enter only yes or no.")
