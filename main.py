@@ -88,3 +88,67 @@ first_attempt_found = False
 critical_score_found = False
 first_critical_day = 0
 first_critical_score = 0
+
+# --------------------------------------------------
+# 3. PROCESS SEVEN PRACTICE DAYS
+# --------------------------------------------------
+
+for day in range(1, 8):
+
+    while day <= 7:
+        score = int(input(
+                f"Enter Day {day} score from 0 to 100, "
+                "or -1 for absent: "))
+        if score == -1 or 0 <= score <= 100:
+            break
+        print("Invalid score. Enter -1 or a value between 0 and 100.")
+
+        if score == -1:
+            absent_days += 1
+            print(f"Day {day} Result: Absent")
+            continue
+
+    
+    attempted_days += 1
+    total_score += score
+
+    if not first_attempt_found:
+        highest_score = score
+        highest_score_day = day
+        lowest_score = score
+        lowest_score_day = day
+        first_attempt_found = True
+    else:
+        if score > highest_score:
+            highest_score = score
+            highest_score_day = day
+        if score < lowest_score:
+            lowest_score = score
+            lowest_score_day = day
+
+
+    # Classify the score:
+    category = ""
+    if 75 <= score <= 100:
+        category = "Strong"
+        strong_days += 1
+    elif 60 <= score <= 74:
+        category = "Satisfactory"
+        satisfactory_days += 1
+    elif 40 <= score <= 59:
+        category = "Needs Improvement"
+        improvement_days += 1
+    elif 0 <= score <= 39:
+        category = "Critical"
+        critical_days += 1
+
+    # Count passed and failed days.
+    if score >= 60:
+        passed_days += 1
+    else:
+        failed_days += 1
+
+    if category == "Critical" and not critical_score_found:
+        first_critical_day = day
+        first_critical_score = score
+        critical_score_found = True
