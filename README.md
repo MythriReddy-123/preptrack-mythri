@@ -87,7 +87,7 @@ The application was tested for:
 
 **Name:** G R Mythri
 
-**Repository URL:** https://github.com/MythriReddy-123/preptrack-mythri.git
+**Repository URL:** https://github.com/MythriReddy-123/preptrack-mythri
 
 **My Main Contribution:**
 Implemented and tested student input validation, seven-day practice processing, score analysis, and placement-readiness evaluation.
