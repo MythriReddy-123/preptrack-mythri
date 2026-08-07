@@ -237,3 +237,66 @@ else:
     primary_blocker = "All conditions satisfied"
     next_action = "Proceed to placement mock interviews"
 
+# --------------------------------------------------
+# 7. DISPLAY FINAL REPORT
+# --------------------------------------------------
+
+print()
+print("=" * 50)
+print("              PREPTRACK REPORT")
+print("=" * 50)
+
+print(f"Student Name           : {student_name}")
+print(f"Registration Number    : {registration_number}")
+print(f"Graduation Year        : {graduation_year}")
+print(f"Attendance             : {attendance}%")
+
+print()
+print(f"Attempted Days         : {attempted_days}")
+print(f"Absent Days            : {absent_days}")
+print(f"Passed Days            : {passed_days}")
+print(f"Failed Days            : {failed_days}")
+
+print()
+print(f"Strong Days            : {strong_days}")
+print(f"Satisfactory Days      : {satisfactory_days}")
+print(f"Needs Improvement Days : {improvement_days}")
+print(f"Critical Days          : {critical_days}")
+
+print()
+print(f"Total Score            : {total_score}")
+print(f"Average Score          : {average_score:.2f}")
+
+
+if not first_attempt_found:
+    highest_score = score
+    highest_score_day = day
+
+    lowest_score = score
+    lowest_score_day = day
+
+    first_attempt_found = True
+else:
+    if score > highest_score:
+        highest_score = score
+        highest_score_day = day
+
+    if score < lowest_score:
+        lowest_score = score
+        lowest_score_day = day
+
+
+if score < 40:
+    critical_days += 1
+
+    if not critical_score_found:
+        critical_score_found = True
+        first_critical_day = day
+        first_critical_score = score
+
+print()
+print(f"Final Status           : {final_status}")
+print(f"Primary Blocker        : {primary_blocker}")
+print(f"Next Action            : {next_action}")
+
+print("=" * 50)
